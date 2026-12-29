@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="book_category_view_tree" model="ir.ui.view">
+        <field name="name">book.category.tree</field>
+        <field name="model">library.book.category</field>
+        <field name="arch" type="xml">
+            <tree string="Book Categories">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="book_category_view_form" model="ir.ui.view">
+        <field name="name">book.category.form</field>
+        <field name="model">library.book.category</field>
+        <field name="arch" type="xml">
+            <form string="Book Category">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="book_category_action" model="ir.actions.act_window">
+        <field name="name">Book Categories</field>
+        <field name="res_model">library.book.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="book_category_menu"
+        name="Book Category"
+        parent="library.library_menu_main"
+        action="book_category_action"
+        sequence="20"
+    />
+</odoo>
